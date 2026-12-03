@@ -19,4 +19,6 @@
 
     <!-- Mensajes -->
     <string name="error_conexion">Error al conectar con el servidor</string>
+
+    <string name="proximamente">Próximamente</string>
 </resources>

@@ -19,4 +19,6 @@
 
     <!-- Common messages -->
     <string name="error_conexion">Error connecting to the server</string>
+
+    <string name="proximamente">Coming soon</string>
 </resources>
