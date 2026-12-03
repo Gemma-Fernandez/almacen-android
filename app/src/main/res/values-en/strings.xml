@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Warehouse</string>
+
+    <!-- Main screen -->
+    <string name="main_title">Warehouse management</string>
+    <string name="btn_productos">Products</string>
+    <string name="btn_proveedores">Suppliers</string>
+    <string name="btn_incidencias">Incidents</string>
+    <string name="btn_mapa">Suppliers map</string>
+
+    <!-- Menu -->
+    <string name="menu_preferencias">Settings</string>
+    <string name="menu_acerca_de">About</string>
+
+    <!-- Common dialogs -->
+    <string name="dialog_esta_seguro">Are you sure?</string>
+    <string name="dialog_si">Yes</string>
+    <string name="dialog_no">No</string>
+
+    <!-- Common messages -->
+    <string name="error_conexion">Error connecting to the server</string>
+</resources>
