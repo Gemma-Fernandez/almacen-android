@@ -1,5 +1,6 @@
 package com.example.almacen.almacen_android.view;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -57,7 +58,8 @@ public class MainView extends AppCompatActivity {
         builder.create().show();
     }
     public void irAProductos(View view) {
-        mostrarProximamente();
+        Intent intent = new Intent(this, ProductoListView.class);
+        startActivity(intent);
     }
 
     public void irAProveedores(View view) {
