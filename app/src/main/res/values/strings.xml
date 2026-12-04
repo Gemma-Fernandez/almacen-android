@@ -11,6 +11,7 @@
     <!-- Menú -->
     <string name="menu_preferencias">Preferencias</string>
     <string name="menu_acerca_de">Acerca de</string>
+    <string name="acerca_de_mensaje">Almacén v1.0\nAplicación de gestión de almacén\n© 2026 Gemma Fernández</string>
 
     <!-- Diálogos -->
     <string name="dialog_esta_seguro">¿Está seguro?</string>

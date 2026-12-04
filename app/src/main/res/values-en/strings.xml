@@ -11,6 +11,7 @@
     <!-- Menu -->
     <string name="menu_preferencias">Settings</string>
     <string name="menu_acerca_de">About</string>
+    <string name="acerca_de_mensaje">Warehouse v1.0\nWarehouse management app\n© 2026 Gemma Fernández</string>
 
     <!-- Common dialogs -->
     <string name="dialog_esta_seguro">Are you sure?</string>
