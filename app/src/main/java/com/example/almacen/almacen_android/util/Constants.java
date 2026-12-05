@@ -4,4 +4,5 @@ public class Constants {
     // Sin adb reverse se usaría: "http://10.0.2.2:8080/api/v1/"
     public static final String BASE_URL = "http://localhost:8080/api/v1/";
     public static final String EXTRA_PRODUCTO_ID = "productoId";
+    public static final String EXTRA_PRODUCTO = "producto";
 }

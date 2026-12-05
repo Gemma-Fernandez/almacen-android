@@ -1,5 +1,6 @@
 package com.example.almacen.almacen_android.view;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -26,13 +27,14 @@ public class ProductoDetailView extends AppCompatActivity implements ProductoDet
 
     private ProductoDetailPresenter presenter;
     private int productoId;
-
     private TextView tvNombre;
     private TextView tvSku;
     private TextView tvPrecio;
     private TextView tvStock;
     private TextView tvFechaAlta;
     private CheckBox cbPerecedero;
+
+    private Producto producto;
 
 
     @Override
@@ -63,7 +65,7 @@ public class ProductoDetailView extends AppCompatActivity implements ProductoDet
         presenter.loadProducto(productoId);
     }
 
-    // ===== Menú de la ActionBar =====
+    //  Menú de la ActionBar
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_producto_detail, menu);
@@ -72,7 +74,14 @@ public class ProductoDetailView extends AppCompatActivity implements ProductoDet
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == R.id.menu_eliminar) {
+        if (item.getItemId() == R.id.menu_editar) {
+            if (producto != null) {
+                Intent intent = new Intent(this, ProductoFormView.class);
+                intent.putExtra(Constants.EXTRA_PRODUCTO, producto);
+                startActivity(intent);
+            }
+            return true;
+        } else if (item.getItemId() == R.id.menu_eliminar) {
             confirmarEliminar();
             return true;
         }
@@ -87,9 +96,10 @@ public class ProductoDetailView extends AppCompatActivity implements ProductoDet
         builder.create().show();
     }
 
-    // ===== Métodos del contrato (los llama el Presenter) =====
+    // Métodos del contrato
     @Override
     public void showProducto(Producto producto) {
+        this.producto = producto;
         tvNombre.setText(producto.getNombre());
         tvSku.setText(getString(R.string.detalle_sku, producto.getCodigoSKU()));
         tvPrecio.setText(getString(R.string.detalle_precio, producto.getPrecio()));

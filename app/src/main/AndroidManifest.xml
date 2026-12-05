@@ -33,9 +33,13 @@
         <activity
             android:name=".view.ProductoDetailView"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize"
             android:label="@string/title_producto_detalle"
-            android:parentActivityName=".view.ProductoListView" />
+            android:parentActivityName=".view.ProductoListView"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.ProductoFormView"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

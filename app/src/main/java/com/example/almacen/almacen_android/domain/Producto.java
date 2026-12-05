@@ -1,8 +1,9 @@
 package com.example.almacen.almacen_android.domain;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public class Producto {
+public class Producto implements Serializable {
 
     private Integer id;
     private String codigoSKU;
