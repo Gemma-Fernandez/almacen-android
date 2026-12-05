@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -10,7 +12,8 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Almacen">
+        android:theme="@style/Theme.Almacen"
+        android:usesCleartextTraffic="true">
         <activity
             android:name=".view.MainView"
             android:exported="true"
@@ -21,6 +24,22 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".view.ProductoListView"
+            android:exported="false"
+            android:label="@string/title_productos"
+            android:parentActivityName=".view.MainView"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.ProductoDetailView"
+            android:exported="false"
+            android:label="@string/title_producto_detalle"
+            android:parentActivityName=".view.ProductoListView"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.ProductoFormView"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

@@ -22,4 +22,38 @@
     <string name="error_conexion">Error al conectar con el servidor</string>
 
     <string name="proximamente">Próximamente</string>
+
+    <!-- Productos -->
+    <string name="title_productos">Productos</string>
+    <string name="perecedero">Perecedero</string>
+    <string name="producto_precio_stock">%1$.2f € · Stock: %2$d</string>
+    <string name="error_cargar_productos">No se han podido cargar los productos</string>
+
+    <!-- Detalle de producto -->
+    <string name="title_producto_detalle">Detalle del producto</string>
+    <string name="detalle_sku">SKU: %1$s</string>
+    <string name="detalle_precio">Precio: %1$.2f €</string>
+    <string name="detalle_stock">Stock: %1$d unidades</string>
+    <string name="detalle_fecha_alta">Fecha de alta: %1$s</string>
+    <string name="menu_eliminar">Eliminar</string>
+    <string name="producto_eliminado">Producto eliminado</string>
+    <string name="error_cargar_producto">No se ha podido cargar el producto</string>
+    <string name="error_eliminar_producto">No se ha podido eliminar el producto</string>
+
+    <!-- Formulario de producto -->
+    <string name="title_producto_nuevo">Nuevo producto</string>
+    <string name="title_producto_editar">Editar producto</string>
+    <string name="form_sku">Código SKU (PROD-00000)</string>
+    <string name="form_nombre">Nombre</string>
+    <string name="form_precio">Precio (€)</string>
+    <string name="form_stock">Stock</string>
+    <string name="btn_guardar">Guardar</string>
+    <string name="menu_nuevo_producto">Nuevo producto</string>
+    <string name="menu_editar">Editar</string>
+    <string name="producto_guardado">Producto guardado</string>
+    <string name="error_guardar_producto">No se ha podido guardar el producto. Comprueba que el SKU no esté repetido</string>
+    <string name="error_sku">El SKU debe tener el formato PROD-00000</string>
+    <string name="error_nombre">El nombre es obligatorio</string>
+    <string name="error_precio">El precio debe ser un número mayor que 0</string>
+    <string name="error_stock">El stock debe ser un número entero mayor o igual que 0</string>
 </resources>

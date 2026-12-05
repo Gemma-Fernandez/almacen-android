@@ -22,4 +22,38 @@
     <string name="error_conexion">Error connecting to the server</string>
 
     <string name="proximamente">Coming soon</string>
+
+    <!-- Products -->
+    <string name="title_productos">Products</string>
+    <string name="perecedero">Perishable</string>
+    <string name="producto_precio_stock">€%1$.2f · Stock: %2$d</string>
+    <string name="error_cargar_productos">Products could not be loaded</string>
+
+    <!-- Product details -->
+    <string name="title_producto_detalle">Product details</string>
+    <string name="detalle_sku">SKU: %1$s</string>
+    <string name="detalle_precio">Price: €%1$.2f</string>
+    <string name="detalle_stock">Stock: %1$d units</string>
+    <string name="detalle_fecha_alta">Date added: %1$s</string>
+    <string name="menu_eliminar">Delete</string>
+    <string name="producto_eliminado">Product deleted</string>
+    <string name="error_cargar_producto">The product could not be loaded</string>
+    <string name="error_eliminar_producto">The product could not be deleted</string>
+
+    <!-- Product form -->
+    <string name="title_producto_nuevo">New product</string>
+    <string name="title_producto_editar">Edit product</string>
+    <string name="form_sku">SKU code (PROD-00000)</string>
+    <string name="form_nombre">Name</string>
+    <string name="form_precio">Price (€)</string>
+    <string name="form_stock">Stock</string>
+    <string name="btn_guardar">Save</string>
+    <string name="menu_nuevo_producto">New product</string>
+    <string name="menu_editar">Edit</string>
+    <string name="producto_guardado">Product saved</string>
+    <string name="error_guardar_producto">The product could not be saved. Check that the SKU is not duplicated</string>
+    <string name="error_sku">The SKU must have the format PROD-00000</string>
+    <string name="error_nombre">The name is required</string>
+    <string name="error_precio">The price must be a number greater than 0</string>
+    <string name="error_stock">The stock must be a whole number of 0 or more</string>
 </resources>
