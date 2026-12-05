@@ -1,5 +1,6 @@
 package com.example.almacen.almacen_android.adapter;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,6 +13,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.almacen.almacen_android.R;
 import com.example.almacen.almacen_android.domain.Producto;
+import com.example.almacen.almacen_android.util.Constants;
+import com.example.almacen.almacen_android.view.ProductoDetailView;
 
 import java.util.List;
 
@@ -41,6 +44,12 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
         holder.tvPrecioStock.setText(holder.itemView.getContext().getString(
                 R.string.producto_precio_stock, producto.getPrecio(), producto.getStock()));
         holder.cbPerecedero.setChecked(Boolean.TRUE.equals(producto.getPerecedero()));
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(v.getContext(), ProductoDetailView.class);
+            int id = producto.getId();
+            intent.putExtra(Constants.EXTRA_PRODUCTO_ID, id);
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override

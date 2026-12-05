@@ -27,9 +27,15 @@
         <activity
             android:name=".view.ProductoListView"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize"
             android:label="@string/title_productos"
-            android:parentActivityName=".view.MainView"/>
+            android:parentActivityName=".view.MainView"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.ProductoDetailView"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:label="@string/title_producto_detalle"
+            android:parentActivityName=".view.ProductoListView" />
     </application>
 
 </manifest>

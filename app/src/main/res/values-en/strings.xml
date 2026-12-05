@@ -22,9 +22,21 @@
     <string name="error_conexion">Error connecting to the server</string>
 
     <string name="proximamente">Coming soon</string>
+
     <!-- Products -->
     <string name="title_productos">Products</string>
     <string name="perecedero">Perishable</string>
     <string name="producto_precio_stock">€%1$.2f · Stock: %2$d</string>
     <string name="error_cargar_productos">Products could not be loaded</string>
+
+    <!-- Product details -->
+    <string name="title_producto_detalle">Product details</string>
+    <string name="detalle_sku">SKU: %1$s</string>
+    <string name="detalle_precio">Price: €%1$.2f</string>
+    <string name="detalle_stock">Stock: %1$d units</string>
+    <string name="detalle_fecha_alta">Date added: %1$s</string>
+    <string name="menu_eliminar">Delete</string>
+    <string name="producto_eliminado">Product deleted</string>
+    <string name="error_cargar_producto">The product could not be loaded</string>
+    <string name="error_eliminar_producto">The product could not be deleted</string>
 </resources>
