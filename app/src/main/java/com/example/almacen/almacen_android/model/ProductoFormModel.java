@@ -7,6 +7,10 @@ import com.example.almacen.almacen_android.api.AlmacenApi;
 import com.example.almacen.almacen_android.api.AlmacenApiInterface;
 import com.example.almacen.almacen_android.contract.ProductoFormContract;
 import com.example.almacen.almacen_android.domain.Producto;
+import com.example.almacen.almacen_android.domain.Proveedor;
+import com.example.almacen.almacen_android.domain.Ubicacion;
+
+import java.util.List;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -59,6 +63,47 @@ public class ProductoFormModel implements ProductoFormContract.Model {
             @Override
             public void onFailure(Call<Producto> call, Throwable t) {
                 listener.onModifyProductoError(context.getString(R.string.error_conexion));
+                t.printStackTrace();
+            }
+        });
+    }
+    @Override
+    public void loadUbicaciones(OnLoadUbicacionesListener listener) {
+        AlmacenApiInterface api = AlmacenApi.buildInstance();
+        api.getUbicaciones().enqueue(new Callback<List<Ubicacion>>() {
+            @Override
+            public void onResponse(Call<List<Ubicacion>> call, Response<List<Ubicacion>> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    listener.onLoadUbicacionesSuccess(response.body());
+                } else {
+                    listener.onLoadUbicacionesError(context.getString(R.string.error_cargar_ubicaciones));
+                }
+            }
+
+            @Override
+            public void onFailure(Call<List<Ubicacion>> call, Throwable t) {
+                listener.onLoadUbicacionesError(context.getString(R.string.error_conexion));
+                t.printStackTrace();
+            }
+        });
+    }
+
+    @Override
+    public void loadProveedores(OnLoadProveedoresListener listener) {
+        AlmacenApiInterface api = AlmacenApi.buildInstance();
+        api.getProveedores().enqueue(new Callback<List<Proveedor>>() {
+            @Override
+            public void onResponse(Call<List<Proveedor>> call, Response<List<Proveedor>> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    listener.onLoadProveedoresSuccess(response.body());
+                } else {
+                    listener.onLoadProveedoresError(context.getString(R.string.error_cargar_proveedores));
+                }
+            }
+
+            @Override
+            public void onFailure(Call<List<Proveedor>> call, Throwable t) {
+                listener.onLoadProveedoresError(context.getString(R.string.error_conexion));
                 t.printStackTrace();
             }
         });
