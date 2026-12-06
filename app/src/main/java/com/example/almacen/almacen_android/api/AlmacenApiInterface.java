@@ -1,6 +1,7 @@
 package com.example.almacen.almacen_android.api;
 
 import com.example.almacen.almacen_android.domain.Producto;
+import com.example.almacen.almacen_android.domain.Proveedor;
 
 import java.util.List;
 
@@ -29,4 +30,18 @@ public interface AlmacenApiInterface {
 
     @DELETE("productos/{id}")
     Call<Void> deleteProducto(@Path("id") int id);
+
+
+    // PROVEEDORES
+    @GET("proveedores")
+    Call<List<Proveedor>> getProveedores();
+
+    @POST("proveedores")
+    Call<Proveedor> addProveedor(@Body Proveedor proveedor);
+
+    @PUT("proveedores/{id}")
+    Call<Proveedor> modifyProveedor(@Path("id") int id, @Body Proveedor proveedor);
+
+    @DELETE("proveedores/{id}")
+    Call<Void> deleteProveedor(@Path("id") int id);
 }

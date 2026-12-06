@@ -63,7 +63,7 @@ public class MainView extends AppCompatActivity {
     }
 
     public void irAProveedores(View view) {
-        mostrarProximamente();
+        startActivity(new Intent(this, ProveedorListView.class));
     }
 
     public void irAIncidencias(View view) {
