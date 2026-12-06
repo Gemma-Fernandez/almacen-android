@@ -56,4 +56,24 @@
     <string name="error_nombre">The name is required</string>
     <string name="error_precio">The price must be a number greater than 0</string>
     <string name="error_stock">The stock must be a whole number of 0 or more</string>
+
+    <!-- Suppliers -->
+    <string name="title_proveedores">Suppliers</string>
+    <string name="title_proveedor_nuevo">New supplier</string>
+    <string name="title_proveedor_editar">Edit supplier</string>
+    <string name="activo">Active</string>
+    <string name="proveedor_cif_telefono">Tax ID: %1$s · Phone: %2$s</string>
+    <string name="form_cif">Tax ID (A12345678)</string>
+    <string name="form_nombre_empresa">Company name</string>
+    <string name="form_telefono">Phone</string>
+    <string name="form_evaluacion">Quality rating</string>
+    <string name="menu_nuevo_proveedor">New supplier</string>
+    <string name="proveedor_guardado">Supplier saved</string>
+    <string name="proveedor_eliminado">Supplier deleted</string>
+    <string name="error_cargar_proveedores">Suppliers could not be loaded</string>
+    <string name="error_guardar_proveedor">The supplier could not be saved. Check that the tax ID is not duplicated</string>
+    <string name="error_eliminar_proveedor">The supplier could not be deleted. It may have products or orders linked to it</string>
+    <string name="error_cif">The tax ID must have one capital letter and 8 digits (A12345678)</string>
+    <string name="error_nombre_empresa">The company name is required</string>
+    <string name="error_telefono">The phone number must have 9 digits</string>
 </resources>

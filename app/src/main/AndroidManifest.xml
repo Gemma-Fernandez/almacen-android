@@ -40,6 +40,15 @@
             android:name=".view.ProductoFormView"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.ProveedorListView"
+            android:exported="false"
+            android:label="@string/title_proveedores"
+            android:parentActivityName=".view.MainView" />
+        <activity
+            android:name=".view.ProveedorFormView"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

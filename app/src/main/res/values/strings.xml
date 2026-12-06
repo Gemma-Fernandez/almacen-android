@@ -56,4 +56,24 @@
     <string name="error_nombre">El nombre es obligatorio</string>
     <string name="error_precio">El precio debe ser un número mayor que 0</string>
     <string name="error_stock">El stock debe ser un número entero mayor o igual que 0</string>
+
+    <!-- Proveedores -->
+    <string name="title_proveedores">Proveedores</string>
+    <string name="title_proveedor_nuevo">Nuevo proveedor</string>
+    <string name="title_proveedor_editar">Editar proveedor</string>
+    <string name="activo">Activo</string>
+    <string name="proveedor_cif_telefono">CIF: %1$s · Tel: %2$s</string>
+    <string name="form_cif">CIF (A12345678)</string>
+    <string name="form_nombre_empresa">Nombre de la empresa</string>
+    <string name="form_telefono">Teléfono</string>
+    <string name="form_evaluacion">Evaluación de calidad</string>
+    <string name="menu_nuevo_proveedor">Nuevo proveedor</string>
+    <string name="proveedor_guardado">Proveedor guardado</string>
+    <string name="proveedor_eliminado">Proveedor eliminado</string>
+    <string name="error_cargar_proveedores">No se han podido cargar los proveedores</string>
+    <string name="error_guardar_proveedor">No se ha podido guardar el proveedor. Comprueba que el CIF no esté repetido</string>
+    <string name="error_eliminar_proveedor">No se ha podido eliminar el proveedor. Puede que tenga productos o pedidos asociados</string>
+    <string name="error_cif">El CIF debe tener una letra mayúscula y 8 dígitos (A12345678)</string>
+    <string name="error_nombre_empresa">El nombre de la empresa es obligatorio</string>
+    <string name="error_telefono">El teléfono debe tener 9 dígitos</string>
 </resources>
