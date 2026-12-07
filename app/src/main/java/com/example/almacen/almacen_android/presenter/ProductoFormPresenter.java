@@ -9,6 +9,7 @@ import com.example.almacen.almacen_android.model.ProductoFormModel;
 import com.example.almacen.almacen_android.view.ProductoFormView;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ProductoFormPresenter implements ProductoFormContract.Presenter,
@@ -19,6 +20,8 @@ public class ProductoFormPresenter implements ProductoFormContract.Presenter,
 
     private ProductoFormModel model;
     private ProductoFormView view;
+
+    private Integer ubicacionActualId;
 
     public ProductoFormPresenter(ProductoFormView view) {
         this.view = view;
@@ -93,7 +96,8 @@ public class ProductoFormPresenter implements ProductoFormContract.Presenter,
         return Float.parseFloat(precio.replace(",", "."));
     }
     @Override
-    public void loadDesplegables() {
+    public void loadDesplegables(Integer ubicacionActualId) {
+        this.ubicacionActualId = ubicacionActualId;
         model.loadUbicaciones(this);
         model.loadProveedores(this);
     }
@@ -120,7 +124,16 @@ public class ProductoFormPresenter implements ProductoFormContract.Presenter,
 
     @Override
     public void onLoadUbicacionesSuccess(List<Ubicacion> ubicaciones) {
-        view.showUbicaciones(ubicaciones);
+        // Solo las libres, más la que ya tiene el producto
+        List<Ubicacion> disponibles = new ArrayList<>();
+        for (Ubicacion ubicacion : ubicaciones) {
+            boolean libre = !Boolean.TRUE.equals(ubicacion.getOcupada());
+            boolean esLaActual = ubicacion.getId().equals(ubicacionActualId);
+            if (libre || esLaActual) {
+                disponibles.add(ubicacion);
+            }
+        }
+        view.showUbicaciones(disponibles);
     }
 
     @Override

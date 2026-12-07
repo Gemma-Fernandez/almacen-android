@@ -71,7 +71,7 @@ public class ProductoFormView extends AppCompatActivity implements ProductoFormC
         } else {
             setTitle(R.string.title_producto_nuevo);
         }
-        presenter.loadDesplegables();
+        presenter.loadDesplegables(producto != null ? producto.getUbicacionId() : null);
     }
 
     private void rellenarFormulario() {
