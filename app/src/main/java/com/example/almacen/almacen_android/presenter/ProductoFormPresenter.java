@@ -3,14 +3,19 @@ package com.example.almacen.almacen_android.presenter;
 import com.example.almacen.almacen_android.R;
 import com.example.almacen.almacen_android.contract.ProductoFormContract;
 import com.example.almacen.almacen_android.domain.Producto;
+import com.example.almacen.almacen_android.domain.Proveedor;
+import com.example.almacen.almacen_android.domain.Ubicacion;
 import com.example.almacen.almacen_android.model.ProductoFormModel;
 import com.example.almacen.almacen_android.view.ProductoFormView;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class ProductoFormPresenter implements ProductoFormContract.Presenter,
         ProductoFormContract.Model.OnAddProductoListener,
-        ProductoFormContract.Model.OnModifyProductoListener {
+        ProductoFormContract.Model.OnModifyProductoListener,
+        ProductoFormContract.Model.OnLoadUbicacionesListener,
+        ProductoFormContract.Model.OnLoadProveedoresListener {
 
     private ProductoFormModel model;
     private ProductoFormView view;
@@ -21,18 +26,22 @@ public class ProductoFormPresenter implements ProductoFormContract.Presenter,
     }
 
     @Override
-    public void addProducto(String sku, String nombre, String precio, String stock, boolean perecedero) {
+    public void addProducto(String sku, String nombre, String precio, String stock, boolean perecedero,
+                            Integer ubicacionId, Integer proveedorId) {
         if (!validarDatos(sku, nombre, precio, stock)) {
             return;
         }
         Producto producto = new Producto(sku, nombre, parsearPrecio(precio),
                 Integer.parseInt(stock), perecedero, LocalDate.now());
+        producto.setUbicacionId(ubicacionId);
+        producto.setProveedorId(proveedorId);
         model.addProducto(producto, this);
     }
 
     @Override
     public void modifyProducto(Producto producto, String sku, String nombre, String precio,
-                               String stock, boolean perecedero) {
+                               String stock, boolean perecedero,
+                               Integer ubicacionId, Integer proveedorId) {
         if (!validarDatos(sku, nombre, precio, stock)) {
             return;
         }
@@ -43,6 +52,8 @@ public class ProductoFormPresenter implements ProductoFormContract.Presenter,
         producto.setPrecio(parsearPrecio(precio));
         producto.setStock(Integer.parseInt(stock));
         producto.setPerecedero(perecedero);
+        producto.setUbicacionId(ubicacionId);
+        producto.setProveedorId(proveedorId);
         model.modifyProducto(producto.getId(), producto, this);
     }
 
@@ -81,6 +92,11 @@ public class ProductoFormPresenter implements ProductoFormContract.Presenter,
     private float parsearPrecio(String precio) {
         return Float.parseFloat(precio.replace(",", "."));
     }
+    @Override
+    public void loadDesplegables() {
+        model.loadUbicaciones(this);
+        model.loadProveedores(this);
+    }
 
     @Override
     public void onAddProductoSuccess(Producto producto) {
@@ -99,6 +115,26 @@ public class ProductoFormPresenter implements ProductoFormContract.Presenter,
 
     @Override
     public void onModifyProductoError(String message) {
+        view.showMessage(message);
+    }
+
+    @Override
+    public void onLoadUbicacionesSuccess(List<Ubicacion> ubicaciones) {
+        view.showUbicaciones(ubicaciones);
+    }
+
+    @Override
+    public void onLoadUbicacionesError(String message) {
+        view.showMessage(message);
+    }
+
+    @Override
+    public void onLoadProveedoresSuccess(List<Proveedor> proveedores) {
+        view.showProveedores(proveedores);
+    }
+
+    @Override
+    public void onLoadProveedoresError(String message) {
         view.showMessage(message);
     }
 }

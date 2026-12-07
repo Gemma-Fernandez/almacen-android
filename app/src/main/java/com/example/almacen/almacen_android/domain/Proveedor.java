@@ -82,4 +82,10 @@ public class Proveedor implements Serializable {
         this.fechaInicioContrato = fechaInicioContrato;
 
     }
+
+    // Lo que muestra el desplegable
+    @Override
+    public String toString() {
+        return nombreEmpresa;
+    }
 }

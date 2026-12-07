@@ -76,4 +76,11 @@
     <string name="error_cif">El CIF debe tener una letra mayúscula y 8 dígitos (A12345678)</string>
     <string name="error_nombre_empresa">El nombre de la empresa es obligatorio</string>
     <string name="error_telefono">El teléfono debe tener 9 dígitos</string>
+
+    <!-- Desplegables del formulario de producto -->
+    <string name="form_ubicacion">Ubicación</string>
+    <string name="form_proveedor">Proveedor</string>
+    <string name="sin_asignar">Sin asignar</string>
+    <string name="error_cargar_ubicaciones">No se han podido cargar las ubicaciones</string>
+
 </resources>

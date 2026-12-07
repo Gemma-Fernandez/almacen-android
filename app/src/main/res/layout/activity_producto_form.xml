@@ -70,6 +70,28 @@
             android:layout_marginTop="8dp"
             android:text="@string/perecedero" />
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/form_ubicacion" />
+
+        <Spinner
+            android:id="@+id/spUbicacion"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/form_proveedor" />
+
+        <Spinner
+            android:id="@+id/spProveedor"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+
         <Button
             android:id="@+id/btGuardar"
             android:layout_width="match_parent"

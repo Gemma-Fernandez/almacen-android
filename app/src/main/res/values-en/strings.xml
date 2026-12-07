@@ -76,4 +76,10 @@
     <string name="error_cif">The tax ID must have one capital letter and 8 digits (A12345678)</string>
     <string name="error_nombre_empresa">The company name is required</string>
     <string name="error_telefono">The phone number must have 9 digits</string>
+
+    <!-- Product form dropdowns -->
+    <string name="form_ubicacion">Location</string>
+    <string name="form_proveedor">Supplier</string>
+    <string name="sin_asignar">Not assigned</string>
+    <string name="error_cargar_ubicaciones">Locations could not be loaded</string>
 </resources>
