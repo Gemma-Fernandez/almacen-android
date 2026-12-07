@@ -33,6 +33,8 @@ public class ProductoFormModel implements ProductoFormContract.Model {
             public void onResponse(Call<Producto> call, Response<Producto> response) {
                 if (response.isSuccessful()) {
                     listener.onAddProductoSuccess(response.body());
+                } else if (response.code() == 409) {
+                    listener.onAddProductoError(context.getString(R.string.error_ubicacion_ocupada));
                 } else {
                     listener.onAddProductoError(context.getString(R.string.error_guardar_producto));
                 }
@@ -55,6 +57,8 @@ public class ProductoFormModel implements ProductoFormContract.Model {
             public void onResponse(Call<Producto> call, Response<Producto> response) {
                 if (response.isSuccessful()) {
                     listener.onModifyProductoSuccess(response.body());
+                } else if (response.code() == 409) {
+                    listener.onModifyProductoError(context.getString(R.string.error_ubicacion_ocupada));
                 } else {
                     listener.onModifyProductoError(context.getString(R.string.error_guardar_producto));
                 }

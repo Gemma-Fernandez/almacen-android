@@ -82,5 +82,6 @@
     <string name="form_proveedor">Proveedor</string>
     <string name="sin_asignar">Sin asignar</string>
     <string name="error_cargar_ubicaciones">No se han podido cargar las ubicaciones</string>
+    <string name="error_ubicacion_ocupada">Esa ubicación ya está ocupada por otro producto</string>
 
 </resources>

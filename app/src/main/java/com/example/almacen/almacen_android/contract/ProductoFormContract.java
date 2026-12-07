@@ -45,7 +45,7 @@ public interface ProductoFormContract {
     }
 
     interface Presenter {
-        void loadDesplegables();                                      // NUEVO
+        void loadDesplegables(Integer ubicacionActualId);                                      // NUEVO
         void addProducto(String sku, String nombre, String precio, String stock, boolean perecedero,
                          Integer ubicacionId, Integer proveedorId);   // + 2 parámetros
         void modifyProducto(Producto producto, String sku, String nombre, String precio,

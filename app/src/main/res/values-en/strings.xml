@@ -82,4 +82,5 @@
     <string name="form_proveedor">Supplier</string>
     <string name="sin_asignar">Not assigned</string>
     <string name="error_cargar_ubicaciones">Locations could not be loaded</string>
+    <string name="error_ubicacion_ocupada">That location is already taken by another product</string>
 </resources>
