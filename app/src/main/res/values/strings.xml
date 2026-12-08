@@ -84,4 +84,21 @@
     <string name="error_cargar_ubicaciones">No se han podido cargar las ubicaciones</string>
     <string name="error_ubicacion_ocupada">Esa ubicación ya está ocupada por otro producto</string>
 
+    <!-- Incidencias -->
+    <string name="title_incidencia_nueva">Nueva incidencia</string>
+    <string name="title_incidencia_editar">Editar incidencia</string>
+    <string name="form_titulo">Título</string>
+    <string name="form_descripcion">Descripción</string>
+    <string name="urgente">Urgente</string>
+    <string name="resuelta">Resuelta</string>
+    <string name="incidencia_urgente">URGENTE</string>
+    <string name="sin_incidencias">No hay incidencias registradas</string>
+    <string name="menu_nueva_incidencia">Nueva incidencia</string>
+    <string name="incidencia_guardada">Incidencia guardada</string>
+    <string name="incidencia_eliminada">Incidencia eliminada</string>
+    <string name="error_titulo">El título es obligatorio</string>
+    <string name="error_cargar_incidencias">No se han podido cargar las incidencias</string>
+    <string name="error_guardar_incidencia">No se ha podido guardar la incidencia</string>
+    <string name="error_eliminar_incidencia">No se ha podido eliminar la incidencia</string>
+
 </resources>

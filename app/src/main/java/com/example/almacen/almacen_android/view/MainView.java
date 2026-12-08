@@ -67,7 +67,7 @@ public class MainView extends AppCompatActivity {
     }
 
     public void irAIncidencias(View view) {
-        mostrarProximamente();
+        startActivity(new Intent(this, IncidenciaListView.class));
     }
 
     public void irAMapa(View view) {

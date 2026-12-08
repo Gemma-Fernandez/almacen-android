@@ -49,6 +49,15 @@
             android:name=".view.ProveedorFormView"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.IncidenciaListView"
+            android:exported="false"
+            android:label="@string/btn_incidencias"
+            android:parentActivityName=".view.MainView" />
+        <activity
+            android:name=".view.IncidenciaFormView"
+            android:exported="false" />
+
     </application>
 
 </manifest>
