@@ -83,4 +83,21 @@
     <string name="sin_asignar">Not assigned</string>
     <string name="error_cargar_ubicaciones">Locations could not be loaded</string>
     <string name="error_ubicacion_ocupada">That location is already taken by another product</string>
+
+    <!-- Incidents -->
+    <string name="title_incidencia_nueva">New incident</string>
+    <string name="title_incidencia_editar">Edit incident</string>
+    <string name="form_titulo">Title</string>
+    <string name="form_descripcion">Description</string>
+    <string name="urgente">Urgent</string>
+    <string name="resuelta">Resolved</string>
+    <string name="incidencia_urgente">URGENT</string>
+    <string name="sin_incidencias">No incidents recorded</string>
+    <string name="menu_nueva_incidencia">New incident</string>
+    <string name="incidencia_guardada">Incident saved</string>
+    <string name="incidencia_eliminada">Incident deleted</string>
+    <string name="error_titulo">The title is required</string>
+    <string name="error_cargar_incidencias">Incidents could not be loaded</string>
+    <string name="error_guardar_incidencia">The incident could not be saved</string>
+    <string name="error_eliminar_incidencia">The incident could not be deleted</string>
 </resources>
