@@ -71,7 +71,7 @@ public class MainView extends AppCompatActivity {
     }
 
     public void irAMapa(View view) {
-        mostrarProximamente();
+        startActivity(new Intent(this, MapaView.class));
     }
 
     private void mostrarProximamente() {

@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
         android:allowBackup="true"
@@ -57,6 +58,11 @@
         <activity
             android:name=".view.IncidenciaFormView"
             android:exported="false" />
+        <activity
+            android:name=".view.MapaView"
+            android:exported="false"
+            android:label="@string/btn_mapa"
+            android:parentActivityName=".view.MainView" />
 
     </application>
 

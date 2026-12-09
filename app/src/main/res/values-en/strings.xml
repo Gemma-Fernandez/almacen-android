@@ -100,4 +100,7 @@
     <string name="error_cargar_incidencias">Incidents could not be loaded</string>
     <string name="error_guardar_incidencia">The incident could not be saved</string>
     <string name="error_eliminar_incidencia">The incident could not be deleted</string>
+
+    <!-- Map -->
+    <string name="sin_proveedores_mapa">No supplier has a location yet</string>
 </resources>

@@ -45,4 +45,6 @@ dependencies {
     // Room: base de datos local
     implementation("androidx.room:room-runtime:2.6.1")
     annotationProcessor("androidx.room:room-compiler:2.6.1")
+    // osmdroid: mapas de OpenStreetMap
+    implementation("org.osmdroid:osmdroid-android:6.1.20")
 }
