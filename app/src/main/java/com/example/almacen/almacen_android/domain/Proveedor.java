@@ -12,6 +12,9 @@ public class Proveedor implements Serializable {
     private Float evaluacionCalidad;
     private Boolean activo;
     private LocalDate fechaInicioContrato;
+    private String direccion;
+    private Double latitud;
+    private Double longitud;
 
     public Proveedor() {
     }
@@ -70,6 +73,30 @@ public class Proveedor implements Serializable {
 
     public void setFechaInicioContrato(LocalDate fechaInicioContrato) {
         this.fechaInicioContrato = fechaInicioContrato;
+    }
+
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public void setDireccion(String direccion) {
+        this.direccion = direccion;
+    }
+
+    public Double getLatitud() {
+        return latitud;
+    }
+
+    public void setLatitud(Double latitud) {
+        this.latitud = latitud;
+    }
+
+    public Double getLongitud() {
+        return longitud;
+    }
+
+    public void setLongitud(Double longitud) {
+        this.longitud = longitud;
     }
 
     public Proveedor(String cif, String nombreEmpresa, Integer telefono, Float evaluacionCalidad,

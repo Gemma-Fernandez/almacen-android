@@ -22,19 +22,22 @@ public class ProveedorFormPresenter implements ProveedorFormContract.Presenter,
     }
 
     @Override
-    public void addProveedor(String cif, String nombreEmpresa, String telefono,
-                             float evaluacion, boolean activo) {
+    public void addProveedor(String cif, String nombreEmpresa, String telefono, float evaluacion,
+                             boolean activo, String direccion, Double latitud, Double longitud) {
         if (!validarDatos(cif, nombreEmpresa, telefono)) {
             return;
         }
         Proveedor proveedor = new Proveedor(cif, nombreEmpresa, parsearTelefono(telefono),
                 evaluacion, activo, LocalDate.now());
+        proveedor.setDireccion(direccion.isEmpty() ? null : direccion);
+        proveedor.setLatitud(latitud);
+        proveedor.setLongitud(longitud);
         model.addProveedor(proveedor, this);
     }
-
     @Override
     public void modifyProveedor(Proveedor proveedor, String cif, String nombreEmpresa, String telefono,
-                                float evaluacion, boolean activo) {
+                                float evaluacion, boolean activo,
+                                String direccion, Double latitud, Double longitud) {
         if (!validarDatos(cif, nombreEmpresa, telefono)) {
             return;
         }
@@ -43,6 +46,9 @@ public class ProveedorFormPresenter implements ProveedorFormContract.Presenter,
         proveedor.setTelefono(parsearTelefono(telefono));
         proveedor.setEvaluacionCalidad(evaluacion);
         proveedor.setActivo(activo);
+        proveedor.setDireccion(direccion.isEmpty() ? null : direccion);
+        proveedor.setLatitud(latitud);
+        proveedor.setLongitud(longitud);
         model.modifyProveedor(proveedor.getId(), proveedor, this);
     }
 

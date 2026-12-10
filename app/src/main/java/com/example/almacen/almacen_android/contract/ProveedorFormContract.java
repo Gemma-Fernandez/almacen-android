@@ -32,9 +32,11 @@ public interface ProveedorFormContract {
     }
 
     interface Presenter {
-        void addProveedor(String cif, String nombreEmpresa, String telefono, float evaluacion, boolean activo);
+        void addProveedor(String cif, String nombreEmpresa, String telefono, float evaluacion,
+                          boolean activo, String direccion, Double latitud, Double longitud);
         void modifyProveedor(Proveedor proveedor, String cif, String nombreEmpresa, String telefono,
-                             float evaluacion, boolean activo);
+                             float evaluacion, boolean activo,
+                             String direccion, Double latitud, Double longitud);
         void deleteProveedor(int id);
     }
 }

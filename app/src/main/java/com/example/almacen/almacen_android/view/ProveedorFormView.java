@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.RatingBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -21,6 +22,14 @@ import com.example.almacen.almacen_android.contract.ProveedorFormContract;
 import com.example.almacen.almacen_android.domain.Proveedor;
 import com.example.almacen.almacen_android.presenter.ProveedorFormPresenter;
 import com.example.almacen.almacen_android.util.Constants;
+import com.example.almacen.almacen_android.util.MapUtils;
+
+import org.osmdroid.events.MapEventsReceiver;
+import org.osmdroid.util.GeoPoint;
+import org.osmdroid.views.MapView;
+import org.osmdroid.views.overlay.CopyrightOverlay;
+import org.osmdroid.views.overlay.MapEventsOverlay;
+import org.osmdroid.views.overlay.Marker;
 
 public class ProveedorFormView extends AppCompatActivity implements ProveedorFormContract.View {
 
@@ -32,10 +41,17 @@ public class ProveedorFormView extends AppCompatActivity implements ProveedorFor
     private EditText etTelefono;
     private RatingBar rbEvaluacion;
     private CheckBox cbActivo;
+    private EditText etDireccion;
+    private MapView mapView;
+    private TextView tvCoordenadas;
+    private Marker marcador;
+    private Double latitud;
+    private Double longitud;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        MapUtils.configurar(this);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_proveedor_form);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -49,6 +65,10 @@ public class ProveedorFormView extends AppCompatActivity implements ProveedorFor
         etTelefono = findViewById(R.id.etTelefono);
         rbEvaluacion = findViewById(R.id.rbEvaluacion);
         cbActivo = findViewById(R.id.cbActivo);
+        etDireccion = findViewById(R.id.etDireccion);
+        tvCoordenadas = findViewById(R.id.tvCoordenadas);
+        mapView = findViewById(R.id.mapView);
+        configurarMapa();
 
         presenter = new ProveedorFormPresenter(this);
 
@@ -74,6 +94,13 @@ public class ProveedorFormView extends AppCompatActivity implements ProveedorFor
         rbEvaluacion.setRating(
                 proveedor.getEvaluacionCalidad() != null ? proveedor.getEvaluacionCalidad() : 0f);
         cbActivo.setChecked(Boolean.TRUE.equals(proveedor.getActivo()));
+        etDireccion.setText(proveedor.getDireccion());
+        if (proveedor.getLatitud() != null && proveedor.getLongitud() != null) {
+            GeoPoint punto = new GeoPoint(proveedor.getLatitud(), proveedor.getLongitud());
+            colocarMarcador(punto);
+            mapView.getController().setZoom(16.0);
+            mapView.getController().setCenter(punto);
+        }
     }
 
     public void guardarProveedor(View view) {
@@ -82,11 +109,14 @@ public class ProveedorFormView extends AppCompatActivity implements ProveedorFor
         String telefono = etTelefono.getText().toString().trim();
         float evaluacion = rbEvaluacion.getRating();
         boolean activo = cbActivo.isChecked();
+        String direccion = etDireccion.getText().toString().trim();
 
         if (proveedor == null) {
-            presenter.addProveedor(cif, nombreEmpresa, telefono, evaluacion, activo);
+            presenter.addProveedor(cif, nombreEmpresa, telefono, evaluacion, activo,
+                    direccion, latitud, longitud);
         } else {
-            presenter.modifyProveedor(proveedor, cif, nombreEmpresa, telefono, evaluacion, activo);
+            presenter.modifyProveedor(proveedor, cif, nombreEmpresa, telefono, evaluacion, activo,
+                    direccion, latitud, longitud);
         }
     }
 
@@ -137,5 +167,62 @@ public class ProveedorFormView extends AppCompatActivity implements ProveedorFor
     public void proveedorDeleted() {
         Toast.makeText(this, R.string.proveedor_eliminado, Toast.LENGTH_SHORT).show();
         finish();
+    }
+
+    // Mapa para elegir la ubicación
+    private void configurarMapa() {
+        mapView.setTileSource(MapUtils.MAPA_OSM);
+        mapView.setMultiTouchControls(true);
+        mapView.getController().setZoom(12.0);
+        mapView.getController().setCenter(MapUtils.ZARAGOZA);
+        mapView.getOverlays().add(new CopyrightOverlay(this));
+
+        // clic y  colocamos el marcador en ese punto
+        MapEventsOverlay eventos = new MapEventsOverlay(new MapEventsReceiver() {
+            @Override
+            public boolean singleTapConfirmedHelper(GeoPoint punto) {
+                colocarMarcador(punto);
+                return true;
+            }
+
+            @Override
+            public boolean longPressHelper(GeoPoint punto) {
+                return false;
+            }
+        });
+        mapView.getOverlays().add(eventos);
+
+        //el ScrollView no debe desplazar la pantalla
+        mapView.setOnTouchListener((v, event) -> {
+            v.getParent().requestDisallowInterceptTouchEvent(true);
+            return false;
+        });
+    }
+
+    private void colocarMarcador(GeoPoint punto) {
+        latitud = punto.getLatitude();
+        longitud = punto.getLongitude();
+
+        if (marcador == null) {
+            marcador = new Marker(mapView);
+            marcador.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
+            mapView.getOverlays().add(marcador);
+        }
+        marcador.setPosition(punto);
+
+        tvCoordenadas.setText(getString(R.string.coordenadas, latitud, longitud));
+        mapView.invalidate();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        mapView.onResume();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        mapView.onPause();
     }
 }
