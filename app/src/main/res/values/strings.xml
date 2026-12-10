@@ -104,4 +104,9 @@
     <!-- Mapa -->
     <string name="sin_proveedores_mapa">Ningún proveedor tiene ubicación todavía</string>
 
+    <string name="form_direccion">Dirección</string>
+    <string name="form_ubicacion_mapa">Ubicación: toca el mapa para marcarla</string>
+    <string name="coordenadas">Lat: %1$.5f · Lon: %2$.5f</string>
+    <string name="sin_ubicacion">Sin ubicación</string>
+
 </resources>
