@@ -1,0 +1,111 @@
+<resources>
+    <string name="app_name">Warehouse</string>
+
+    <!-- Main screen -->
+    <string name="main_title">Warehouse management</string>
+    <string name="btn_productos">Products</string>
+    <string name="btn_proveedores">Suppliers</string>
+    <string name="btn_incidencias">Incidents</string>
+    <string name="btn_mapa">Suppliers map</string>
+
+    <!-- Menu -->
+    <string name="menu_preferencias">Settings</string>
+    <string name="menu_acerca_de">About</string>
+    <string name="acerca_de_mensaje">Warehouse v1.0\nWarehouse management app\n© 2026 Gemma Fernández</string>
+
+    <!-- Common dialogs -->
+    <string name="dialog_esta_seguro">Are you sure?</string>
+    <string name="dialog_si">Yes</string>
+    <string name="dialog_no">No</string>
+
+    <!-- Common messages -->
+    <string name="error_conexion">Error connecting to the server</string>
+
+    <string name="proximamente">Coming soon</string>
+
+    <!-- Products -->
+    <string name="title_productos">Products</string>
+    <string name="perecedero">Perishable</string>
+    <string name="producto_precio_stock">€%1$.2f · Stock: %2$d</string>
+    <string name="error_cargar_productos">Products could not be loaded</string>
+
+    <!-- Product details -->
+    <string name="title_producto_detalle">Product details</string>
+    <string name="detalle_sku">SKU: %1$s</string>
+    <string name="detalle_precio">Price: €%1$.2f</string>
+    <string name="detalle_stock">Stock: %1$d units</string>
+    <string name="detalle_fecha_alta">Date added: %1$s</string>
+    <string name="menu_eliminar">Delete</string>
+    <string name="producto_eliminado">Product deleted</string>
+    <string name="error_cargar_producto">The product could not be loaded</string>
+    <string name="error_eliminar_producto">The product could not be deleted</string>
+
+    <!-- Product form -->
+    <string name="title_producto_nuevo">New product</string>
+    <string name="title_producto_editar">Edit product</string>
+    <string name="form_sku">SKU code (PROD-00000)</string>
+    <string name="form_nombre">Name</string>
+    <string name="form_precio">Price (€)</string>
+    <string name="form_stock">Stock</string>
+    <string name="btn_guardar">Save</string>
+    <string name="menu_nuevo_producto">New product</string>
+    <string name="menu_editar">Edit</string>
+    <string name="producto_guardado">Product saved</string>
+    <string name="error_guardar_producto">The product could not be saved. Check that the SKU is not duplicated</string>
+    <string name="error_sku">The SKU must have the format PROD-00000</string>
+    <string name="error_nombre">The name is required</string>
+    <string name="error_precio">The price must be a number greater than 0</string>
+    <string name="error_stock">The stock must be a whole number of 0 or more</string>
+
+    <!-- Suppliers -->
+    <string name="title_proveedores">Suppliers</string>
+    <string name="title_proveedor_nuevo">New supplier</string>
+    <string name="title_proveedor_editar">Edit supplier</string>
+    <string name="activo">Active</string>
+    <string name="proveedor_cif_telefono">Tax ID: %1$s · Phone: %2$s</string>
+    <string name="form_cif">Tax ID (A12345678)</string>
+    <string name="form_nombre_empresa">Company name</string>
+    <string name="form_telefono">Phone</string>
+    <string name="form_evaluacion">Quality rating</string>
+    <string name="menu_nuevo_proveedor">New supplier</string>
+    <string name="proveedor_guardado">Supplier saved</string>
+    <string name="proveedor_eliminado">Supplier deleted</string>
+    <string name="error_cargar_proveedores">Suppliers could not be loaded</string>
+    <string name="error_guardar_proveedor">The supplier could not be saved. Check that the tax ID is not duplicated</string>
+    <string name="error_eliminar_proveedor">The supplier could not be deleted. It may have products or orders linked to it</string>
+    <string name="error_cif">The tax ID must have one capital letter and 8 digits (A12345678)</string>
+    <string name="error_nombre_empresa">The company name is required</string>
+    <string name="error_telefono">The phone number must have 9 digits</string>
+
+    <!-- Product form dropdowns -->
+    <string name="form_ubicacion">Location</string>
+    <string name="form_proveedor">Supplier</string>
+    <string name="sin_asignar">Not assigned</string>
+    <string name="error_cargar_ubicaciones">Locations could not be loaded</string>
+    <string name="error_ubicacion_ocupada">That location is already taken by another product</string>
+
+    <!-- Incidents -->
+    <string name="title_incidencia_nueva">New incident</string>
+    <string name="title_incidencia_editar">Edit incident</string>
+    <string name="form_titulo">Title</string>
+    <string name="form_descripcion">Description</string>
+    <string name="urgente">Urgent</string>
+    <string name="resuelta">Resolved</string>
+    <string name="incidencia_urgente">URGENT</string>
+    <string name="sin_incidencias">No incidents recorded</string>
+    <string name="menu_nueva_incidencia">New incident</string>
+    <string name="incidencia_guardada">Incident saved</string>
+    <string name="incidencia_eliminada">Incident deleted</string>
+    <string name="error_titulo">The title is required</string>
+    <string name="error_cargar_incidencias">Incidents could not be loaded</string>
+    <string name="error_guardar_incidencia">The incident could not be saved</string>
+    <string name="error_eliminar_incidencia">The incident could not be deleted</string>
+
+    <!-- Map -->
+    <string name="sin_proveedores_mapa">No supplier has a location yet</string>
+
+    <string name="form_direccion">Address</string>
+    <string name="form_ubicacion_mapa">Location: tap the map to mark it</string>
+    <string name="coordenadas">Lat: %1$.5f · Lon: %2$.5f</string>
+    <string name="sin_ubicacion">No location</string>
+</resources>

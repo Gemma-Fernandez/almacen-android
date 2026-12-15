@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -10,9 +13,10 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Almacen">
+        android:theme="@style/Theme.Almacen"
+        android:usesCleartextTraffic="true">
         <activity
-            android:name=".MainActivity"
+            android:name=".view.MainView"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -21,6 +25,45 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".view.ProductoListView"
+            android:exported="false"
+            android:label="@string/title_productos"
+            android:parentActivityName=".view.MainView"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.ProductoDetailView"
+            android:exported="false"
+            android:label="@string/title_producto_detalle"
+            android:parentActivityName=".view.ProductoListView"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.ProductoFormView"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.ProveedorListView"
+            android:exported="false"
+            android:label="@string/title_proveedores"
+            android:parentActivityName=".view.MainView" />
+        <activity
+            android:name=".view.ProveedorFormView"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.IncidenciaListView"
+            android:exported="false"
+            android:label="@string/btn_incidencias"
+            android:parentActivityName=".view.MainView" />
+        <activity
+            android:name=".view.IncidenciaFormView"
+            android:exported="false" />
+        <activity
+            android:name=".view.MapaView"
+            android:exported="false"
+            android:label="@string/btn_mapa"
+            android:parentActivityName=".view.MainView" />
+
     </application>
 
 </manifest>
