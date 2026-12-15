@@ -47,4 +47,6 @@ dependencies {
     annotationProcessor("androidx.room:room-compiler:2.6.1")
     // osmdroid: mapas de OpenStreetMap
     implementation("org.osmdroid:osmdroid-android:6.1.20")
+    //carga imagenes
+    implementation("com.squareup.picasso:picasso:2.8")
 }

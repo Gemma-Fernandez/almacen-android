@@ -32,6 +32,7 @@ public class MainView extends AppCompatActivity {
         });
 
     }
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_main, menu);
@@ -57,6 +58,7 @@ public class MainView extends AppCompatActivity {
                 .setPositiveButton(android.R.string.ok, null);
         builder.create().show();
     }
+
     public void irAProductos(View view) {
         Intent intent = new Intent(this, ProductoListView.class);
         startActivity(intent);
