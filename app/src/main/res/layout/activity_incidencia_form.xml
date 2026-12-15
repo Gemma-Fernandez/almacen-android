@@ -39,6 +39,25 @@
                 android:minLines="3" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <ImageView
+            android:id="@+id/ivFoto"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginTop="16dp"
+            android:background="#E0E0E0"
+            android:contentDescription="@string/foto_incidencia"
+            android:scaleType="center"
+            android:src="@drawable/ic_camara" />
+
+        <Button
+            android:id="@+id/btHacerFoto"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:onClick="hacerFoto"
+            android:text="@string/btn_hacer_foto" />
+
         <CheckBox
             android:id="@+id/cbUrgente"
             android:layout_width="wrap_content"

@@ -1,16 +1,25 @@
 package com.example.almacen.almacen_android.view;
 
+import android.Manifest;
+import android.content.ContentValues;
+import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -20,6 +29,7 @@ import com.example.almacen.almacen_android.contract.IncidenciaFormContract;
 import com.example.almacen.almacen_android.domain.Incidencia;
 import com.example.almacen.almacen_android.presenter.IncidenciaFormPresenter;
 import com.example.almacen.almacen_android.util.Constants;
+import com.squareup.picasso.Picasso;
 
 public class IncidenciaFormView extends AppCompatActivity implements IncidenciaFormContract.View {
 
@@ -29,6 +39,29 @@ public class IncidenciaFormView extends AppCompatActivity implements IncidenciaF
     private EditText etDescripcion;
     private CheckBox cbUrgente;
     private CheckBox cbResuelta;
+    private ImageView ivFoto;
+    private Uri fotoUri;     // Dónde guardará la foto que se está haciendo
+    private String foto;
+
+    private final ActivityResultLauncher<String> pedirPermisoCamara =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), concedido -> {
+                if (concedido) {
+                    abrirCamara();
+                } else {
+                    showMessage(getString(R.string.permiso_camara_denegado));
+                }
+            });
+
+    private final ActivityResultLauncher<Uri> hacerFotoLauncher =
+            registerForActivityResult(new ActivityResultContracts.TakePicture(), fotoHecha -> {
+                if (fotoHecha) {
+                    foto = fotoUri.toString();
+                    mostrarFoto();
+                } else {
+                    getContentResolver().delete(fotoUri, null, null);
+                }
+            });
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,6 +78,7 @@ public class IncidenciaFormView extends AppCompatActivity implements IncidenciaF
         etDescripcion = findViewById(R.id.etDescripcion);
         cbUrgente = findViewById(R.id.cbUrgente);
         cbResuelta = findViewById(R.id.cbResuelta);
+        ivFoto = findViewById(R.id.ivFoto);
 
         presenter = new IncidenciaFormPresenter(this);
 
@@ -59,6 +93,17 @@ public class IncidenciaFormView extends AppCompatActivity implements IncidenciaF
         } else {
             setTitle(R.string.title_incidencia_nueva);
         }
+
+        if (savedInstanceState != null) {
+            String uriGuardada = savedInstanceState.getString("fotoUri");
+            if (uriGuardada != null) {
+                fotoUri = Uri.parse(uriGuardada);
+            }
+            foto = savedInstanceState.getString("foto");
+            if (foto != null) {
+                mostrarFoto();
+            }
+        }
     }
 
     private void rellenarFormulario() {
@@ -66,6 +111,10 @@ public class IncidenciaFormView extends AppCompatActivity implements IncidenciaF
         etDescripcion.setText(incidencia.getDescripcion());
         cbUrgente.setChecked(incidencia.isUrgente());
         cbResuelta.setChecked(incidencia.isResuelta());
+        foto = incidencia.getFoto();
+        if (foto != null) {
+            mostrarFoto();
+        }
     }
 
     public void guardarIncidencia(View view) {
@@ -75,9 +124,9 @@ public class IncidenciaFormView extends AppCompatActivity implements IncidenciaF
         boolean resuelta = cbResuelta.isChecked();
 
         if (incidencia == null) {
-            presenter.addIncidencia(titulo, descripcion, urgente, resuelta);
+            presenter.addIncidencia(titulo, descripcion, urgente, resuelta, foto);
         } else {
-            presenter.modifyIncidencia(incidencia, titulo, descripcion, urgente, resuelta);
+            presenter.modifyIncidencia(incidencia, titulo, descripcion, urgente, resuelta, foto);
         }
     }
 
@@ -128,4 +177,43 @@ public class IncidenciaFormView extends AppCompatActivity implements IncidenciaF
         Toast.makeText(this, R.string.incidencia_eliminada, Toast.LENGTH_SHORT).show();
         finish();
     }
+
+    // Cámara, Se ejecuta al pulsar "Hacer foto"
+    public void hacerFoto(View view) {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+                == PackageManager.PERMISSION_GRANTED) {
+            abrirCamara();
+        } else {
+            pedirPermisoCamara.launch(Manifest.permission.CAMERA);
+        }
+    }
+
+    private void abrirCamara() {
+        // Reservamos hueco en galería del móvil para la foto
+        ContentValues values = new ContentValues();
+        values.put(MediaStore.Images.Media.TITLE, "Incidencia");
+        values.put(MediaStore.Images.Media.DESCRIPTION, "Foto de una incidencia del almacén");
+        fotoUri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+
+        hacerFotoLauncher.launch(fotoUri);
+    }
+
+    private void mostrarFoto() {
+        Picasso.get()
+                .load(Uri.parse(foto))
+                .fit()
+                .centerCrop()
+                .into(ivFoto);
+    }
+
+    //guarda la foto antes de que se reinicie
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (fotoUri != null) {
+            outState.putString("fotoUri", fotoUri.toString());
+        }
+        outState.putString("foto", foto);
+    }
+
 }

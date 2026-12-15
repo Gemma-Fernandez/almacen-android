@@ -7,13 +7,25 @@
     android:orientation="horizontal"
     android:padding="16dp">
 
-    <ImageView
-        android:id="@+id/ivIcono"
+    <FrameLayout
         android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:contentDescription="@string/btn_incidencias"
-        android:src="@drawable/ic_incidencia"
-        app:tint="?attr/colorPrimary" />
+        android:layout_height="48dp">
+
+        <ImageView
+            android:id="@+id/ivIcono"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/btn_incidencias"
+            android:src="@drawable/ic_incidencia"
+            app:tint="?attr/colorPrimary" />
+
+        <ImageView
+            android:id="@+id/ivFoto"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/foto_incidencia"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <LinearLayout
         android:layout_width="0dp"

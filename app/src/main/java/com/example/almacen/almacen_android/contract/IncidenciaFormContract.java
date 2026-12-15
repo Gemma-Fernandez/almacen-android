@@ -8,6 +8,7 @@ public interface IncidenciaFormContract {
         void addIncidencia(Incidencia incidencia);
         void modifyIncidencia(Incidencia incidencia);
         void deleteIncidencia(Incidencia incidencia);
+
     }
 
     interface View {
@@ -17,9 +18,10 @@ public interface IncidenciaFormContract {
     }
 
     interface Presenter {
-        void addIncidencia(String titulo, String descripcion, boolean urgente, boolean resuelta);
+        void addIncidencia(String titulo, String descripcion, boolean urgente, boolean resuelta,
+                           String foto);
         void modifyIncidencia(Incidencia incidencia, String titulo, String descripcion,
-                              boolean urgente, boolean resuelta);
+                              boolean urgente, boolean resuelta, String foto);
         void deleteIncidencia(Incidencia incidencia);
     }
 }
