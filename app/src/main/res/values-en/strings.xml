@@ -108,4 +108,9 @@
     <string name="form_ubicacion_mapa">Location: tap the map to mark it</string>
     <string name="coordenadas">Lat: %1$.5f · Lon: %2$.5f</string>
     <string name="sin_ubicacion">No location</string>
+
+    <!-- Camera -->
+    <string name="btn_hacer_foto">Take photo</string>
+    <string name="foto_incidencia">Incident photo</string>
+    <string name="permiso_camara_denegado">The photo cannot be taken without camera permission</string>
 </resources>

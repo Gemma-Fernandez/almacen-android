@@ -21,13 +21,15 @@ public class IncidenciaFormPresenter implements IncidenciaFormContract.Presenter
     }
 
     @Override
-    public void addIncidencia(String titulo, String descripcion, boolean urgente, boolean resuelta) {
+    public void addIncidencia(String titulo, String descripcion, boolean urgente, boolean resuelta,
+                              String foto) {
         if (titulo.isEmpty()) {
             view.showMessage(view.getString(R.string.error_titulo));
             return;
         }
         Incidencia incidencia = new Incidencia(titulo, descripcion,
                 LocalDate.now().toString(), urgente, resuelta);
+        incidencia.setFoto(foto);
         try {
             model.addIncidencia(incidencia);
             view.incidenciaSaved();
@@ -38,7 +40,7 @@ public class IncidenciaFormPresenter implements IncidenciaFormContract.Presenter
 
     @Override
     public void modifyIncidencia(Incidencia incidencia, String titulo, String descripcion,
-                                 boolean urgente, boolean resuelta) {
+                                 boolean urgente, boolean resuelta, String foto) {
         if (titulo.isEmpty()) {
             view.showMessage(view.getString(R.string.error_titulo));
             return;
@@ -47,6 +49,7 @@ public class IncidenciaFormPresenter implements IncidenciaFormContract.Presenter
         incidencia.setDescripcion(descripcion);
         incidencia.setUrgente(urgente);
         incidencia.setResuelta(resuelta);
+        incidencia.setFoto(foto);
         try {
             model.modifyIncidencia(incidencia);
             view.incidenciaSaved();
